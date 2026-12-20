@@ -1,0 +1,6 @@
+************* Module web_app
+web_app.py:10:0: E0401: Unable to import 'streamlit' (import-error)
+
+------------------------------------------------------------------
+Your code has been rated at 9.96/10 (previous run: 9.09/10, +0.86)
+

@@ -1,0 +1,31 @@
+Run started:2026-10-31 17:36:23.942755+00:00
+
+Test results:
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\poster.py:58:9
+57	    request_object = urllib.request.Request(url, headers=headers)
+58	    with urllib.request.urlopen(request_object, timeout=8) as response:
+59	        results_list = json.load(response).get("results", [])
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1356
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 1
+Files skipped (0):
