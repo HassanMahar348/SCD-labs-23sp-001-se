@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal | eDU SMARTZ</title>
+
+  <!-- Fonts, Icons & Bootstrap 5 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ApexCharts -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="login-view">
+    <div class="login-aside">
+      <div class="text-center mb-4">
+        <div class="login-logo-circle mx-auto mb-3">
+          <i class="fa-solid fa-graduation-cap fa-2x text-primary"></i>
+        </div>
+        <div class="fw-bold text-primary small text-uppercase letter-spacing-1">UIT University</div>
+        <h2 class="fw-bold mt-1 mb-1 login-title-shadow">STUDENT PORTAL</h2>
+        <p class="text-muted small fw-semibold">Enter your Registration No and Password</p>
+      </div>
+
+      <form id="login-form">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-muted" for="login-reg">Registration No</label>
+          <input
+            type="text"
+            id="login-reg"
+            class="form-control login-input"
+            placeholder="Registration No (e.g. 23SP-001-SE)"
+            value="23SP-001-SE"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-muted" for="login-pass">Password</label>
+          <input
+            type="password"
+            id="login-pass"
+            class="form-control login-input"
+            placeholder="Password (minimum 8 characters)"
+            value="12345678"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+            <label class="form-check-label small text-muted" for="rememberMe">Remember me</label>
+          </div>
+          <a
+            href="javascript:void(0)"
+            onclick="alert('Password reset instructions sent to hassanmahar348@gmail.com')"
+            class="small text-muted text-decoration-none"
+          >
+            Forgot your password?
+          </a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-3 fw-semibold rounded-3">
+          Sign In <i class="fa-solid fa-arrow-right ms-2"></i>
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-top text-center small text-muted">
+        Powered by <strong>eDU SMARTZ</strong> &bull; UIT University
+      </div>
+    </div>
+
+    <div class="login-hero">
+      <div class="login-slide active">
+        <span class="login-slide-badge">UIT UNIVERSITY &bull; KARACHI</span>
+        <h1 class="fw-bold display-6 mb-3">Student Portal | eDU SMARTZ</h1>
+        <p class="w-75 opacity-75">
+          Manage your Fall 2026 academic journey: view course schedules, marked attendance,
+          CGPA history, financial ledger, and online semester registration.
+        </p>
+      </div>
+      <div class="login-slide">
+        <span class="login-slide-badge">DEPARTMENT OF COMPUTER SCIENCE</span>
+        <h1 class="fw-bold display-6 mb-3">BS Software Engineering</h1>
+        <p class="w-75 opacity-75">
+          Track Program Learning Outcomes (PLOs), exam seating plans, and degree completion milestones in real time.
+        </p>
+      </div>
+      <div class="login-slide">
+        <span class="login-slide-badge">GEN-AI ADDED FEATURES</span>
+        <h1 class="fw-bold display-6 mb-3">Smart Academic Planning</h1>
+        <p class="w-75 opacity-75">
+          Simulate Fall 2026 grades with the CGPA Predictor, monitor the 75% attendance threshold, and switch to Dark Mode.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTAL SHELL ==================== -->
+  <div id="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="aside" id="sidebar">
+      <div class="aside-brand">
+        <div class="d-flex align-items-center gap-2">
+          <div class="brand-badge">U</div>
+          <div>
+            <div class="fw-bold lh-1" style="font-size: 0.95rem;">UIT University</div>
+            <small class="text-muted" style="font-size: 0.68rem;">eDU SMARTZ</small>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-light d-lg-none" onclick="toggleMobileSidebar()" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="aside-menu">
+        <div class="menu-section">Main Navigation</div>
+        <a class="menu-link active" data-page="dashboard" onclick="navigate('dashboard', this)">
+          <i class="fa-solid fa-layer-group menu-icon"></i> Dashboard
+        </a>
+        <a class="menu-link" data-page="courses" onclick="navigate('courses', this)">
+          <i class="fa-solid fa-book-open menu-icon"></i> Course
+        </a>
+
+        <!-- Exam -->
+        <a class="menu-link justify-content-between" onclick="toggleSubmenu('sub-exam')">
+          <span><i class="fa-solid fa-pen-to-square menu-icon"></i> Exam</span>
+          <i class="fa-solid fa-chevron-right small"></i>
+        </a>
+        <div class="submenu" id="sub-exam">
+          <a class="menu-link" data-page="assessment" onclick="navigate('assessment', this)">Assessment Result</a>
+          <a class="menu-link" data-page="seating" onclick="navigate('seating', this)">Exam Seating Plan</a>
+          <a class="menu-link" data-page="transcript" onclick="navigate('transcript', this)">Student Unofficial Transcript</a>
+          <a class="menu-link" data-page="admitcard" onclick="navigate('admitcard', this)">Print Admit Card</a>
+        </div>
+
+        <!-- Fee -->
+        <a class="menu-link justify-content-between" onclick="toggleSubmenu('sub-fee')">
+          <span><i class="fa-solid fa-receipt menu-icon"></i> Fee</span>
+          <i class="fa-solid fa-chevron-right small"></i>
+        </a>
+        <div class="submenu" id="sub-fee">
+          <a class="menu-link" data-page="ledger" onclick="navigate('ledger', this)">My General Ledger</a>
+          <a class="menu-link" data-page="advance" onclick="navigate('advance', this)">Student Advance Fee</a>
+        </div>
+
+        <!-- General -->
+        <a class="menu-link justify-content-between" onclick="toggleSubmenu('sub-general')">
+          <span><i class="fa-solid fa-sliders menu-icon"></i> General</span>
+          <i class="fa-solid fa-chevron-right small"></i>
+        </a>
+        <div class="submenu open" id="sub-general">
+          <a class="menu-link" data-page="timetable" onclick="navigate('timetable', this)">Time Table</a>
+          <a class="menu-link" data-page="todolist" onclick="navigate('todolist', this)">Todo List</a>
+          <a class="menu-link" data-page="attendance" onclick="navigate('attendance', this)">Attendance</a>
+          <a class="menu-link" data-page="roadmap" onclick="navigate('roadmap', this)">Road Map</a>
+          <a class="menu-link" data-page="changepassword" onclick="navigate('changepassword', this)">Change Password</a>
+          <a class="menu-link" data-page="plo" onclick="navigate('plo', this)">PLO Attainment</a>
+        </div>
+
+        <!-- Registration -->
+        <a class="menu-link justify-content-between" onclick="toggleSubmenu('sub-reg')">
+          <span><i class="fa-solid fa-laptop-file menu-icon"></i> Registration</span>
+          <i class="fa-solid fa-chevron-right small"></i>
+        </a>
+        <div class="submenu open" id="sub-reg">
+          <a class="menu-link" data-page="registration" onclick="navigate('registration', this)">Register Online (For Regular)</a>
+        </div>
+
+        <div class="menu-section mt-2">Added Smart Features</div>
+        <a class="menu-link" data-page="cgpa-sim" onclick="navigate('cgpa-sim', this)">
+          <i class="fa-solid fa-calculator menu-icon text-info"></i> CGPA Simulator
+        </a>
+        <a class="menu-link" data-page="attendance" onclick="navigate('attendance', this)">
+          <i class="fa-solid fa-shield-halved menu-icon text-success"></i> 75% Eligibility Tracker
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="wrapper">
+      <!-- Topbar -->
+      <header class="topbar-header">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-light btn-sm d-lg-none" onclick="toggleMobileSidebar()" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="badge badge-soft-primary px-3 py-2 rounded-pill fw-semibold d-none d-sm-inline-block">
+            <i class="fa-regular fa-calendar me-1"></i> Fall 2026 &bull; Semester VI
+          </span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Dark Mode Toggle -->
+          <button class="btn btn-sm btn-light" id="theme-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <!-- Quick Activity Panel -->
+          <button class="btn btn-sm btn-light" onclick="openDrawer('activity-drawer')" title="Activities Logs">
+            <i class="fa-solid fa-chart-simple text-primary"></i>
+          </button>
+          <!-- User Profile Toggle -->
+          <div class="user-pill" onclick="openDrawer('user-drawer')">
+            <div class="text-end d-none d-md-block">
+              <div class="small fw-semibold lh-1">Welcome, Hassan Asad Mahar</div>
+              <small class="text-muted" style="font-size: 0.72rem;">23SP-001-SE</small>
+            </div>
+            <div class="avatar-square badge-soft-success">H</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Subheader -->
+      <div class="subheader">
+        <div>
+          <h5 class="fw-bold mb-0" id="page-title">Dashboard</h5>
+          <div class="small text-muted mt-1">
+            <strong>My ID:</strong> 23SP-001-SE &nbsp;|&nbsp;
+            <strong>My Enrollment No.:</strong> UITU-23SP-UGRAD-00212 &nbsp;|&nbsp;
+            <strong>My Section:</strong> A
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-light text-dark border px-3 py-2">
+            <span class="text-muted me-1">Today</span>
+            <span class="text-primary fw-bold">Dec 19</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Page Content -->
+      <main class="main-content">
+
+        <!-- 1. DASHBOARD -->
+        <div id="view-dashboard" class="page-view active">
+          <div class="row g-4">
+            <!-- My Stats -->
+            <div class="col-lg-6 col-xxl-4">
+              <div class="card-custom overflow-hidden h-100">
+                <div class="p-4 text-white stats-banner">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">My Stats</h5>
+                    <button class="btn btn-sm btn-light text-danger fw-semibold" data-bs-toggle="modal" data-bs-target="#announcementModal">
+                      <i class="fa-solid fa-bell me-1"></i> Notices
+                    </button>
+                  </div>
+                </div>
+                <div class="px-4 pb-4 stats-grid-overlap">
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="stat-tile bg-light-warning-c" onclick="navigate('ledger')">
+                        <i class="fa-solid fa-wallet fa-2x mb-2"></i>
+                        <div class="fw-bold">Current Balance</div>
+                        <div class="fs-5 fw-bold">(0.00)</div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="stat-tile bg-light-primary-c" onclick="navigate('cgpa-sim')">
+                        <i class="fa-solid fa-user-graduate fa-2x mb-2"></i>
+                        <div class="fw-bold">CGPA</div>
+                        <div class="fs-5 fw-bold">(2.13)</div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="stat-tile bg-light-danger-c" onclick="navigate('courses')">
+                        <i class="fa-solid fa-layer-group fa-2x mb-2"></i>
+                        <div class="fw-bold">Registered Courses</div>
+                        <div class="fs-5 fw-bold">(8.00)</div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="stat-tile bg-light-success-c" onclick="navigate('attendance')">
+                        <i class="fa-solid fa-check-double fa-2x mb-2"></i>
+                        <div class="fw-bold">Average Attendance</div>
+                        <div class="fs-5 fw-bold">(93.14)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Courses -->
+            <div class="col-lg-6 col-xxl-8">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <div>
+                    <h5 class="fw-bold mb-0">My Courses</h5>
+                    <small class="text-muted fw-semibold">Fall 2026</small>
+                  </div>
+                  <button class="btn btn-sm badge-soft-primary fw-semibold" onclick="navigate('timetable')">View Time Table</button>
+                </div>
+                <div class="card-body-custom table-responsive">
+                  <table class="table table-borderless table-custom align-middle">
+                    <tbody id="dashboard-courses-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Overview -->
+            <div class="col-lg-6 col-xxl-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">My Overview</h5>
+                </div>
+                <div class="card-body-custom">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="overview-icon badge-soft-primary me-3"><i class="fa-solid fa-id-card"></i></div>
+                    <div><div class="fw-semibold">Name</div><div class="text-muted small">Hassan Asad Mahar</div></div>
+                  </div>
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="overview-icon badge-soft-warning me-3"><i class="fa-solid fa-hashtag"></i></div>
+                    <div><div class="fw-semibold">Registration No</div><div class="text-muted small">23SP-001-SE</div></div>
+                  </div>
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="overview-icon badge-soft-success me-3"><i class="fa-solid fa-sitemap"></i></div>
+                    <div><div class="fw-semibold">Program Structure</div><div class="text-muted small">(BS) - Software Engineering - 4YR</div></div>
+                  </div>
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="overview-icon badge-soft-danger me-3"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div><div class="fw-semibold">Current Session</div><div class="text-muted small">Fall 2026</div></div>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <div class="overview-icon badge-soft-info me-3"><i class="fa-solid fa-user-shield"></i></div>
+                    <div><div class="fw-semibold">Status</div><div class="text-success fw-semibold small">Active</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Activity -->
+            <div class="col-lg-6 col-xxl-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">My Activity</h5>
+                  <button class="btn btn-sm btn-info text-white fw-semibold" onclick="openDrawer('activity-drawer')">View</button>
+                </div>
+                <div class="card-body-custom scroll-box" id="dashboard-activity-list"></div>
+              </div>
+            </div>
+
+            <!-- My GPA & My Marked Attendance Charts -->
+            <div class="col-lg-12 col-xxl-4">
+              <div class="card-custom mb-4">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">My GPA</h5>
+                  <button class="btn btn-sm btn-info text-white fw-semibold" onclick="navigate('transcript')">View</button>
+                </div>
+                <div class="card-body-custom">
+                  <div id="chart-gpa"></div>
+                </div>
+              </div>
+              <div class="card-custom mb-0">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">My Marked Attendance</h5>
+                  <button class="btn btn-sm btn-info text-white fw-semibold" onclick="navigate('attendance')">View</button>
+                </div>
+                <div class="card-body-custom">
+                  <div id="chart-attendance"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Announcements -->
+            <div class="col-lg-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">Announcements</h5>
+                  <button class="btn btn-sm btn-info text-white fw-semibold" data-bs-toggle="modal" data-bs-target="#announcementModal">View</button>
+                </div>
+                <div class="card-body-custom scroll-box">
+                  <div class="p-3 rounded-3 bg-light-primary-c mb-2">
+                    <div class="fw-semibold small">Fall 2026 Mid-Term &amp; Lab Schedule</div>
+                    <small class="text-muted">Check Exam Seating Plan &amp; Print Admit Card prior to exams.</small>
+                  </div>
+                  <div class="p-3 rounded-3 bg-light-warning-c">
+                    <div class="fw-semibold small">75% Attendance Policy Reminder</div>
+                    <small class="text-muted">Students below 75% attendance must improve before Finals.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Todo List -->
+            <div class="col-lg-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">Todo List</h5>
+                  <button class="btn btn-sm btn-info text-white fw-semibold" onclick="navigate('todolist')">View</button>
+                </div>
+                <div class="card-body-custom scroll-box" id="dashboard-todo-preview"></div>
+              </div>
+            </div>
+
+            <!-- Feedbacks / Surveys -->
+            <div class="col-lg-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">Feedbacks / Surveys</h5>
+                  <span class="badge badge-soft-success">Up to Date</span>
+                </div>
+                <div class="card-body-custom d-flex flex-column justify-content-center align-items-center text-center py-4">
+                  <i class="fa-regular fa-clipboard fa-2x text-muted mb-2"></i>
+                  <div class="fw-semibold">No Pending Course Surveys</div>
+                  <small class="text-muted">Fall 2026 faculty evaluations will open prior to final exams.</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Degree Completion -->
+            <div class="col-lg-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0">Degree Completion</h5>
+                </div>
+                <div class="card-body-custom text-center">
+                  <div id="chart-degree"></div>
+                  <p class="small text-muted mt-2 mb-0">
+                    Roadmaps are meant to be a guide for students and academic advisors in planning a path to a degree.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial Ledger -->
+            <div class="col-lg-8">
+              <div class="card-custom h-100">
+                <div class="card-header-custom flex-wrap gap-2">
+                  <div>
+                    <h5 class="fw-bold mb-0">Financial Ledger</h5>
+                    <small class="text-muted">Current Balance: <strong>(0.00)</strong> &bull; Loan/Deferment Amount: <strong>(0)</strong></small>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      placeholder="Filter session/fee..."
+                      oninput="renderLedger('dashboard-ledger-body', this.value)"
+                    />
+                    <button class="btn btn-sm btn-info text-white fw-semibold" onclick="navigate('ledger')">View</button>
+                  </div>
+                </div>
+                <div class="card-body-custom table-responsive scroll-box">
+                  <table class="table table-custom table-hover">
+                    <thead>
+                      <tr>
+                        <th>Description</th>
+                        <th>Fee Nature</th>
+                        <th>Session</th>
+                        <th>Date</th>
+                        <th class="text-end">Charging</th>
+                        <th class="text-end">Amount</th>
+                        <th class="text-end">Current Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-ledger-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. TIME TABLE -->
+        <div id="view-timetable" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom flex-wrap gap-2">
+              <div>
+                <h5 class="fw-bold mb-0">Time Table &mdash; Fall 2026</h5>
+                <small class="text-muted">Switch between the Visual Weekly Calendar Grid and Original eDU SMARTZ Table</small>
+              </div>
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-primary" id="btn-tt-visual" onclick="switchTimetableMode('visual')">
+                  <i class="fa-solid fa-calendar-week me-1"></i> Weekly Grid
+                </button>
+                <button class="btn btn-outline-primary" id="btn-tt-table" onclick="switchTimetableMode('table')">
+                  <i class="fa-solid fa-table me-1"></i> Original Table
+                </button>
+              </div>
+            </div>
+            <div class="card-body-custom">
+              <div id="tt-visual-container" class="week-grid"></div>
+              <div id="tt-table-container" class="table-responsive" style="display: none;">
+                <table class="table table-bordered table-custom table-hover">
+                  <thead>
+                    <tr>
+                      <th>Course Title</th>
+                      <th>Course Code</th>
+                      <th>Section Code</th>
+                      <th>Infrastructure</th>
+                      <th>Monday</th>
+                      <th>Tuesday</th>
+                      <th>Thursday</th>
+                      <th>Friday</th>
+                      <th>Saturday</th>
+                    </tr>
+                  </thead>
+                  <tbody id="timetable-full-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ONLINE SEMESTER REGISTRATION -->
+        <div id="view-registration" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom justify-content-center border-bottom pb-3">
+              <h5 class="fw-bold mb-0">Semester: <span class="text-primary">SEMESTER VI</span></h5>
+            </div>
+            <div class="card-body-custom">
+              <div class="row text-center g-3 mb-4 border-bottom pb-4">
+                <div class="col-md-4">
+                  <div class="text-muted small">Min Credit Hours</div>
+                  <div class="fs-4 fw-bold">0</div>
+                </div>
+                <div class="col-md-4">
+                  <div class="text-muted small">Max Credit Hours</div>
+                  <div class="fs-4 fw-bold">18</div>
+                </div>
+                <div class="col-md-4">
+                  <div class="text-muted small">Total Credit Hours</div>
+                  <div class="fs-4 fw-bold text-primary" id="reg-total-cr">18</div>
+                </div>
+              </div>
+
+              <div id="reg-clash-alert" class="alert alert-danger d-none align-items-center" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                <span id="reg-clash-text"></span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-bordered table-custom table-hover">
+                  <thead>
+                    <tr>
+                      <th>Select</th>
+                      <th>Course Code</th>
+                      <th>Course Name</th>
+                      <th>Type</th>
+                      <th>Credit Hours</th>
+                      <th>Section</th>
+                      <th>Faculty</th>
+                      <th>Time Table</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reg-courses-body"></tbody>
+                </table>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+                <div class="small text-muted">
+                  Estimated Tuition (PKR 10,080 / Cr.Hr): <strong id="reg-fee-est">PKR 181,440</strong>
+                </div>
+                <button class="btn btn-primary fw-semibold px-4" onclick="confirmRegistration()">
+                  <i class="fa-solid fa-check me-1"></i> Confirm Registration &amp; Generate Voucher
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. CGPA SIMULATOR (ADDED FEATURE) -->
+        <div id="view-cgpa-sim" class="page-view">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <h5 class="fw-bold mb-0"><i class="fa-solid fa-wand-magic-sparkles text-info me-2"></i>CGPA Projection</h5>
+                </div>
+                <div class="card-body-custom text-center">
+                  <div class="p-4 rounded-4 bg-light-primary-c mb-3">
+                    <div class="small fw-semibold">Current CGPA (94 Prior Cr.Hrs)</div>
+                    <div class="display-5 fw-bold">2.13</div>
+                  </div>
+                  <div class="p-4 rounded-4 bg-light-success-c mb-3">
+                    <div class="small fw-semibold">Projected New CGPA</div>
+                    <div class="display-4 fw-bold" id="sim-projected-cgpa">2.31</div>
+                    <div class="small mt-1">Fall 2026 SGPA: <strong id="sim-sgpa">3.24</strong></div>
+                  </div>
+                  <div class="text-start mt-3">
+                    <label class="form-label small fw-semibold" for="target-cgpa-input">Target CGPA Goal</label>
+                    <div class="input-group input-group-sm">
+                      <input type="number" step="0.05" min="1" max="4" value="2.50" id="target-cgpa-input" class="form-control" oninput="calcTargetRequired()" />
+                      <span class="input-group-text">Target</span>
+                    </div>
+                    <div class="small text-muted mt-2" id="target-cgpa-msg"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="card-custom h-100">
+                <div class="card-header-custom">
+                  <div>
+                    <h5 class="fw-bold mb-0">Fall 2026 Grade Simulator</h5>
+                    <small class="text-muted">Adjust expected grades to preview your updated CGPA</small>
+                  </div>
+                  <button class="btn btn-sm btn-outline-secondary" onclick="resetSimulator()">Reset</button>
+                </div>
+                <div class="card-body-custom table-responsive">
+                  <table class="table table-custom">
+                    <thead>
+                      <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credits</th>
+                        <th>Expected Grade</th>
+                        <th>Grade Points</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sim-courses-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ATTENDANCE & 75% PREDICTOR -->
+        <div id="view-attendance" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div>
+                <h5 class="fw-bold mb-0">Attendance &amp; 75% Exam Eligibility Tracker</h5>
+                <small class="text-muted">Live marked attendance with smart consecutive-class recovery recommendations</small>
+              </div>
+            </div>
+            <div class="card-body-custom table-responsive">
+              <table class="table table-custom table-hover">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Course Name</th>
+                    <th>Marked %</th>
+                    <th>Progress</th>
+                    <th>Eligibility Status</th>
+                    <th>Smart Recovery Recommendation</th>
+                  </tr>
+                </thead>
+                <tbody id="attendance-detail-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. COURSES -->
+        <div id="view-courses" class="page-view">
+          <div class="row g-4" id="courses-cards-grid"></div>
+        </div>
+
+        <!-- 7. ASSESSMENT RESULT -->
+        <div id="view-assessment" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Assessment Result &mdash; Fall 2026</h5>
+            </div>
+            <div class="card-body-custom table-responsive">
+              <table class="table table-custom table-hover">
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Quiz (10)</th>
+                    <th>Assignment (10)</th>
+                    <th>Midterm (30)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="assessment-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. EXAM SEATING PLAN -->
+        <div id="view-seating" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Exam Seating Plan &mdash; Fall 2026</h5>
+            </div>
+            <div class="card-body-custom">
+              <div class="alert alert-info small mb-0">
+                <i class="fa-solid fa-circle-info me-2"></i>
+                Final examination seating plan for Section A (`23SP-001-SE`) will be published 48 hours prior to each exam.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. LEDGER -->
+        <div id="view-ledger" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom flex-wrap gap-2">
+              <div>
+                <h5 class="fw-bold mb-0">My General Ledger (Spring 2023 &ndash; Fall 2026)</h5>
+                <small class="text-muted">Current Balance: <strong>0.00 PKR</strong></small>
+              </div>
+              <input
+                type="text"
+                class="form-control form-control-sm w-auto"
+                placeholder="Search fee nature or session..."
+                oninput="renderLedger('full-ledger-body', this.value)"
+              />
+            </div>
+            <div class="card-body-custom table-responsive">
+              <table class="table table-custom table-hover">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Fee Nature</th>
+                    <th>Session</th>
+                    <th>Date</th>
+                    <th class="text-end">Charging</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Current Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="full-ledger-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. STUDENT ADVANCE FEE -->
+        <div id="view-advance" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Student Advance Fee Summary</h5>
+            </div>
+            <div class="card-body-custom">
+              <div class="p-4 rounded-3 bg-light-success-c">
+                <div class="fw-bold">Total Advance Fee Paid (2023&ndash;2026): PKR 1,220,250</div>
+                <small class="text-muted">All Fall 2026 tuition installments have been adjusted against advance vouchers.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. TRANSCRIPT -->
+        <div id="view-transcript" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <div>
+                <h5 class="fw-bold mb-0">Student Unofficial Transcript</h5>
+                <small class="text-muted">Hassan Asad Mahar (23SP-001-SE) &bull; (BS) - Software Engineering - 4YR</small>
+              </div>
+              <span class="badge badge-soft-primary px-3 py-2">Cumulative GPA: 2.13</span>
+            </div>
+            <div class="card-body-custom table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr><th>Semester</th><th>Term GPA</th><th>Standing</th></tr>
+                </thead>
+                <tbody id="transcript-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. TODO LIST -->
+        <div id="view-todolist" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Academic Todo List</h5>
+            </div>
+            <div class="card-body-custom">
+              <form class="d-flex gap-2 mb-3" onsubmit="addTodo(event)">
+                <input type="text" id="new-todo-input" class="form-control" placeholder="Add assignment, lab task, or FYP milestone..." required />
+                <button class="btn btn-primary px-4 fw-semibold" type="submit">Add</button>
+              </form>
+              <div id="full-todo-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. ROAD MAP -->
+        <div id="view-roadmap" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">BS Software Engineering &mdash; Degree Road Map</h5>
+            </div>
+            <div class="card-body-custom">
+              <p class="small text-muted">94 of 136 Credit Hours completed (69%). Currently enrolled in Semester VI (18 Credit Hours).</p>
+              <div class="progress mb-2" style="height: 14px;">
+                <div class="progress-bar bg-success fw-semibold" style="width: 69%;">69% Completed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. PLO ATTAINMENT -->
+        <div id="view-plo" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Student Program Outcome (PLO) Attainment</h5>
+            </div>
+            <div class="card-body-custom">
+              <div class="row g-3">
+                <div class="col-md-4"><div class="p-3 rounded-3 bg-light-primary-c"><strong>PLO-1 (Engineering Knowledge):</strong> 74%</div></div>
+                <div class="col-md-4"><div class="p-3 rounded-3 bg-light-success-c"><strong>PLO-2 (Problem Analysis):</strong> 71%</div></div>
+                <div class="col-md-4"><div class="p-3 rounded-3 bg-light-info-c"><strong>PLO-3 (Design/Development):</strong> 78%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15. CHANGE PASSWORD -->
+        <div id="view-changepassword" class="page-view">
+          <div class="card-custom" style="max-width: 520px;">
+            <div class="card-header-custom">
+              <h5 class="fw-bold mb-0">Change Password</h5>
+            </div>
+            <div class="card-body-custom">
+              <form onsubmit="event.preventDefault(); alert('Password updated successfully!'); this.reset();">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Current Password</label>
+                  <input type="password" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">New Password (min 8 chars)</label>
+                  <input type="password" class="form-control" minlength="8" required />
+                </div>
+                <button class="btn btn-primary fw-semibold" type="submit">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. PRINT ADMIT CARD -->
+        <div id="view-admitcard" class="page-view">
+          <div class="card-custom">
+            <div class="card-header-custom no-print">
+              <h5 class="fw-bold mb-0">Fall 2026 Examination Admit Card</h5>
+              <button class="btn btn-sm btn-primary" onclick="window.print()"><i class="fa-solid fa-print me-1"></i> Print</button>
+            </div>
+            <div class="card-body-custom">
+              <div class="border rounded-3 p-4">
+                <div class="d-flex justify-content-between border-bottom pb-3 mb-3">
+                  <div>
+                    <h5 class="fw-bold mb-0">UIT UNIVERSITY &mdash; KARACHI</h5>
+                    <small class="text-muted">Official Examination Admit Card (Fall 2026)</small>
+                  </div>
+                  <div class="text-end small">
+                    <div><strong>ID:</strong> 23SP-001-SE</div>
+                    <div><strong>Enrollment:</strong> UITU-23SP-UGRAD-00212</div>
+                  </div>
+                </div>
+                <p class="mb-3">
+                  <strong>Student Name:</strong> Hassan Asad Mahar &nbsp;|&nbsp;
+                  <strong>Program:</strong> (BS) - Software Engineering - 4YR &nbsp;|&nbsp;
+                  <strong>Section:</strong> A
+                </p>
+                <div class="alert alert-success py-2 small mb-0">
+                  <i class="fa-solid fa-circle-check me-1"></i> Fee Status: Cleared (Balance: 0.00 PKR). Eligible to print admit card.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="portal-footer">
+        <span>eDU SMARTZ &bull; UIT University Student Portal</span>
+        <span>CSE-301 Software Construction &amp; Development &bull; Lab 10</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWERS & MODALS ==================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawers()"></div>
+
+  <!-- User Profile Drawer -->
+  <div class="right-drawer" id="user-drawer">
+    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom">
+      <h5 class="fw-bold mb-0">User Profile</h5>
+      <button class="btn btn-sm btn-light" onclick="closeDrawers()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="d-flex align-items-center gap-3 mt-4">
+      <div class="avatar-lg badge-soft-success">H</div>
+      <div>
+        <div class="fw-bold fs-6">Hassan Asad Mahar</div>
+        <div class="text-muted small">BS SE &bull; 23SP-001-SE</div>
+        <div class="small text-primary mt-1"><i class="fa-regular fa-envelope me-1"></i> hassanmahar348@gmail.com</div>
+      </div>
+    </div>
+    <hr />
+    <div class="d-grid gap-2">
+      <button class="btn btn-light text-start" onclick="navigate('todolist'); closeDrawers();"><i class="fa-solid fa-list-check me-2 text-primary"></i> My Tasks</button>
+      <button class="btn btn-light text-start" onclick="navigate('cgpa-sim'); closeDrawers();"><i class="fa-solid fa-calculator me-2 text-info"></i> CGPA Simulator</button>
+      <button class="btn btn-light text-start" onclick="openDrawer('activity-drawer')"><i class="fa-solid fa-clock-rotate-left me-2 text-warning"></i> My Activities</button>
+      <button class="btn btn-light text-start" onclick="navigate('changepassword'); closeDrawers();"><i class="fa-solid fa-lock me-2 text-secondary"></i> Change Password</button>
+      <button class="btn btn-danger mt-2" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i> Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Activity Logs Drawer -->
+  <div class="right-drawer" id="activity-drawer">
+    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom">
+      <h5 class="fw-bold mb-0">Activities Logs</h5>
+      <button class="btn btn-sm btn-light" onclick="closeDrawers()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mt-3" id="drawer-activity-list"></div>
+  </div>
+
+  <!-- Announcements Modal -->
+  <div class="modal fade" id="announcementModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content modal-themed">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-bell text-warning me-2"></i>Announcements</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body small">
+          <div class="p-3 rounded-3 bg-light-primary-c mb-2">
+            <strong>Fall 2026 Semester Registration:</strong> Online course registration is open for regular students.
+          </div>
+          <div class="p-3 rounded-3 bg-light-danger-c">
+            <strong>Attendance Warning:</strong> Courses below 75% attendance require immediate improvement prior to Final Exams.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
