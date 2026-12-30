@@ -60,3 +60,11 @@ GitHub: [SCD-labs-23sp-001-se](https://github.com/HassanMahar348/SCD-labs-23sp-0
 **Course:** CSE-301 — Software Construction and Development  
 **Department:** Computer Science, UIT University  
 **Session:** Fall 2026
+
+## Main Project Repository
+
+My main Software Construction and Development project is available in a separate GitHub repository.
+
+**Project:** InstaClone
+
+**GitHub Repository:** [SCD-Project](https://github.com/HassanMahar348/SCD-Project)
