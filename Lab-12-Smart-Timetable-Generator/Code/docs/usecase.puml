@@ -1,0 +1,46 @@
+
+@startuml
+left to right direction
+
+title Smart University Timetable Generator - Use Case Diagram
+
+actor Administrator
+actor Instructor
+actor Student
+actor "AI Assistant" as AI
+
+rectangle "Smart University Timetable Generator" {
+
+    usecase "Open Dashboard" as UC0
+    usecase "Load Sample Data" as UC1
+    usecase "Generate Timetable" as UC2
+    usecase "View Timetable" as UC3
+    usecase "Edit Timetable" as UC4
+    usecase "Validate Conflicts" as UC5
+    usecase "Save Timetable" as UC6
+    usecase "Export CSV" as UC7
+    usecase "Analyze Timetable" as UC8
+    usecase "View Workload and\nClassroom Usage" as UC9
+}
+
+Administrator --> UC0
+Administrator --> UC2
+Administrator --> UC3
+Administrator --> UC4
+Administrator --> UC6
+Administrator --> UC7
+Administrator --> UC8
+
+Instructor --> UC3
+Student --> UC3
+
+UC2 .> UC1 : <<include>>
+UC2 .> UC5 : <<include>>
+UC4 .> UC5 : <<include>>
+UC4 .> UC6 : <<include>>
+
+UC8 .> UC9 : <<include>>
+
+AI --> UC8
+
+@enduml

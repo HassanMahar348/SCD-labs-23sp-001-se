@@ -1,0 +1,142 @@
+
+@startuml
+
+title Smart University Timetable Generator - Class Diagram
+
+top to bottom direction
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 45
+
+' =========================
+' ACADEMIC MANAGEMENT
+' =========================
+
+package "Academic Management" {
+
+    together {
+        class Course {
+            - course_code: str
+            - title: str
+            - credit_hours: int
+            - instructor_id: str
+            - section_id: str
+            - requires_lab: bool
+            + __post_init__(): void
+            + update_course(**changes): void
+            + get_details(): dict
+        }
+
+        class Instructor {
+            - instructor_id: str
+            - name: str
+            - assigned_courses: list
+            - available_slots: list
+            + __post_init__(): void
+            + assign_course(): void
+            + check_availability(day, time): bool
+            + add_available_slot(day, time): void
+            + get_details(): dict
+        }
+
+        class Classroom {
+            - room_number: str
+            - capacity: int
+            - room_type: str
+            + __post_init__(): void
+            + check_capacity(student_count): bool
+            + check_room_type(requires_lab): bool
+            + get_details(): dict
+        }
+    }
+}
+
+' =========================
+' SCHEDULING MANAGEMENT
+' =========================
+
+package "Scheduling Management" {
+
+    together {
+        class Scheduler {
+            - courses: list
+            - instructors: list
+            - classrooms: list
+            - days: list
+            - time_slots: list
+            - section_sizes: dict
+            - instructor_map: dict
+            + __init__(courses, instructors, classrooms, days, time_slots, section_sizes): void
+            + _get_candidates(course): list
+            + _can_place(candidate, schedule): bool
+            + generate_timetable(): Timetable
+            + validate_conflicts(entries): list
+        }
+
+        class Timetable {
+            - entries: list
+            + add_entry(entry): void
+            + update_entry(index, validator, **changes): void
+            + remove_entry(index): void
+            + display_timetable(): void
+            + save_timetable(filename): void
+        }
+    }
+}
+
+' =========================
+' SYSTEM SERVICES
+' =========================
+
+package "System Services" {
+
+    together {
+        class TimetableGUI {
+            - root: Tk
+            - project_folder: Path
+            + __init__(root): void
+            + create_dashboard(): void
+            + clear_content(): void
+            + show_dashboard(): void
+            + handle_menu(name): void
+            + generate_timetable(): void
+            + view_timetable(): void
+            + export_csv(): void
+            + show_ai_assistant(): void
+            + edit_timetable_entry(table): void
+        }
+
+        class AIAssistant {
+            - timetable: Timetable
+            - instructors: list
+            - classrooms: list
+            + __init__(timetable, instructors, classrooms): void
+            + analyze_timetable(): list
+            + get_suggestions(): list
+        }
+    }
+}
+
+' =========================
+' RELATIONSHIPS
+' =========================
+
+Scheduler "1" o-- "0..*" Course : manages
+Scheduler "1" o-- "0..*" Instructor : manages
+Scheduler "1" o-- "0..*" Classroom : manages
+
+Scheduler ..> Timetable : generates
+
+TimetableGUI ..> Scheduler : uses
+TimetableGUI ..> Timetable : displays and edits
+
+AIAssistant --> Timetable : analyzes
+AIAssistant ..> Instructor : analyzes workload
+AIAssistant ..> Classroom : analyzes usage
+
+@enduml

@@ -1,0 +1,119 @@
+
+{
+    "courses": [
+        {
+            "course_code": "CSE301",
+            "title": "Software Construction",
+            "credit_hours": 3,
+            "instructor_id": "I101",
+            "section_id": "BSCS-5A",
+            "requires_lab": false
+        },
+        {
+            "course_code": "COAL",
+            "title": "Computer Organization",
+            "credit_hours": 3,
+            "instructor_id": "I102",
+            "section_id": "BSCS-5A",
+            "requires_lab": false
+        },
+        {
+            "course_code": "SPM",
+            "title": "Software Project Management",
+            "credit_hours": 3,
+            "instructor_id": "I103",
+            "section_id": "BSCS-5B",
+            "requires_lab": false
+        },
+        {
+            "course_code": "DBMS",
+            "title": "Database Management",
+            "credit_hours": 3,
+            "instructor_id": "I101",
+            "section_id": "BSCS-5B",
+            "requires_lab": false
+        },
+        {
+            "course_code": "CSE301-LAB",
+            "title": "Software Construction Lab",
+            "credit_hours": 1,
+            "instructor_id": "I103",
+            "section_id": "BSCS-5A",
+            "requires_lab": true
+        }
+    ],
+
+    "instructors": [
+        {
+            "instructor_id": "I101",
+            "name": "Ahmed Ali",
+            "assigned_courses": ["CSE301", "DBMS"],
+            "available_slots": [
+                {"day": "Monday", "time": "09:00-10:00"},
+                {"day": "Tuesday", "time": "09:00-10:00"},
+                {"day": "Wednesday", "time": "09:00-10:00"},
+                {"day": "Thursday", "time": "09:00-10:00"}
+            ]
+        },
+        {
+            "instructor_id": "I102",
+            "name": "Sara Khan",
+            "assigned_courses": ["COAL"],
+            "available_slots": [
+                {"day": "Monday", "time": "10:00-11:00"},
+                {"day": "Tuesday", "time": "10:00-11:00"},
+                {"day": "Wednesday", "time": "10:00-11:00"},
+                {"day": "Thursday", "time": "10:00-11:00"}
+            ]
+        },
+        {
+            "instructor_id": "I103",
+            "name": "Usman Ahmed",
+            "assigned_courses": ["SPM", "CSE301-LAB"],
+            "available_slots": [
+                {"day": "Monday", "time": "11:00-12:00"},
+                {"day": "Tuesday", "time": "11:00-12:00"},
+                {"day": "Wednesday", "time": "11:00-12:00"},
+                {"day": "Thursday", "time": "11:00-12:00"}
+            ]
+        }
+    ],
+
+    "classrooms": [
+        {
+            "room_number": "R101",
+            "capacity": 50,
+            "room_type": "lecture"
+        },
+        {
+            "room_number": "R102",
+            "capacity": 40,
+            "room_type": "lecture"
+        },
+        {
+            "room_number": "LAB1",
+            "capacity": 30,
+            "room_type": "laboratory"
+        }
+    ],
+
+    "sections": {
+        "BSCS-5A": 30,
+        "BSCS-5B": 25
+    },
+
+    "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+    ],
+
+    "time_slots": [
+        "09:00-10:00",
+        "10:00-11:00",
+        "11:00-12:00",
+        "12:00-13:00"
+    ]
+}

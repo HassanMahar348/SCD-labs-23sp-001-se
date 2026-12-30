@@ -1,0 +1,121 @@
+
+@startuml
+
+title Smart University Timetable Generator - Flowchart
+
+start
+
+:Start Application;
+
+:Open Dashboard;
+
+:User Selects Operation;
+
+if (Generate Timetable?) then (Yes)
+
+    :Load Sample Data;
+
+    :Load Courses;
+    :Load Instructors;
+    :Load Classrooms;
+    :Load Days and Time Slots;
+
+    :Create Scheduler;
+
+    :Find Available Scheduling Candidates;
+
+    :Generate Timetable Using Backtracking;
+
+    :Validate Timetable;
+
+    if (Timetable Valid?) then (Yes)
+
+        :Save Timetable as JSON;
+
+        :Display Generated Timetable;
+
+    else (No)
+
+        :Display Scheduling Error;
+
+    endif
+
+else (No)
+
+    if (View Timetable?) then (Yes)
+
+        :Load Saved Timetable;
+
+        :Display Weekly Timetable;
+
+    else (No)
+
+        if (Edit Timetable?) then (Yes)
+
+            :Select Timetable Entry;
+
+            :Open Edit Window;
+
+            :Modify Day, Time, Instructor or Room;
+
+            :Validate Proposed Changes;
+
+            if (Changes Valid?) then (Yes)
+
+                :Accept Changes;
+
+                :Save Updated Timetable;
+
+                :Refresh Timetable;
+
+            else (No)
+
+                :Reject Changes;
+
+                :Display Validation Error;
+
+            endif
+
+        else (No)
+
+            if (AI Assistant?) then (Yes)
+
+                :Analyze Timetable;
+
+                :Calculate Instructor Workload;
+
+                :Analyze Classroom Usage;
+
+                :Generate Recommendations;
+
+                :Display Analysis Results;
+
+            else (No)
+
+                if (Export CSV?) then (Yes)
+
+                    :Load Saved Timetable;
+
+                    :Convert Data into CSV;
+
+                    :Save CSV File;
+
+                    :Display Export Success;
+
+                else (No)
+
+                    :Exit Application;
+
+                endif
+
+            endif
+
+        endif
+
+    endif
+
+endif
+
+stop
+
+@enduml

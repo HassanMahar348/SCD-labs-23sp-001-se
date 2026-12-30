@@ -1,0 +1,42 @@
+[
+    {
+        "course_code": "CSE301-LAB",
+        "instructor_id": "I103",
+        "room_number": "LAB1",
+        "section_id": "BSCS-5A",
+        "day": "Monday",
+        "time": "11:00-12:00"
+    },
+    {
+        "course_code": "CSE301",
+        "instructor_id": "I101",
+        "room_number": "R101",
+        "section_id": "BSCS-5A",
+        "day": "Monday",
+        "time": "09:00-10:00"
+    },
+    {
+        "course_code": "COAL",
+        "instructor_id": "I102",
+        "room_number": "R101",
+        "section_id": "BSCS-5A",
+        "day": "Monday",
+        "time": "10:00-11:00"
+    },
+    {
+        "course_code": "SPM",
+        "instructor_id": "I103",
+        "room_number": "R101",
+        "section_id": "BSCS-5B",
+        "day": "Tuesday",
+        "time": "11:00-12:00"
+    },
+    {
+        "course_code": "DBMS",
+        "instructor_id": "I101",
+        "room_number": "R101",
+        "section_id": "BSCS-5B",
+        "day": "Tuesday",
+        "time": "09:00-10:00"
+    }
+]
